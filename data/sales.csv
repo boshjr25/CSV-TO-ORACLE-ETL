@@ -1,0 +1,4 @@
+sale_id,customer_id,product_name,amount,sale_date
+101,1,Laptop,1200,1/10/2024
+102,2,Phone,800,1/11/2024
+103,5,Tablet,abc,1/12/2024

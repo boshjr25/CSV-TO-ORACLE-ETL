@@ -1,0 +1,4 @@
+customer_id,customer_name,email,city
+1,Ali Hassan,ali@gmail.com,Amman
+2,Sara Ahmad,sara@gmail.com,Irbid
+3,,invalidemail,Ajloun

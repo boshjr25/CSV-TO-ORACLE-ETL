@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ods32.BASHAR"
+  DTS:DTSID="{C7115DAE-477F-44B2-8851-37EE0B40292E}"
+  DTS:CreationName="ODBC">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="uid=BASHAR;Dsn=ods32;">
+      <DTS:Password
+        DTS:Name="pwd"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAQL8W2fXbpkW3CMHdg0lJtQAAAAACAAAAAAADZgAAwAAAABAAAADVof52Lu+WWpicwVcZ71o7AAAAAASAAACgAAAAEAAAAEXgM8yzeNnfQPeFnKYpbhRwAAAAg8dTvUQf3YuuqdB2NnEA15a6N8epWNkhM46q2BPiQjvIi3Bj+nQ9yfpTa/IfTpKxweHgbN2ffmIAA6Jr1fyEEXY3zSby/G5N4vFoyET8Mf0n0pKccmarHFbPy+FxT3LSVLgzWlA4WDKPDiVIB0+ZYBQAAAC0G4Ia61pKKgaRqS9x/Zqeh68ldg==</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,1139 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/7/2026 9:16:13 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="B-ALJARIRI-PC"
+  DTS:CreatorName="PIO-TECH\bashar.aljariri"
+  DTS:DTSID="{3D8B8B36-1BFA-404A-952A-7F73540AC947}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="63"
+  DTS:VersionGUID="{A07AC1E6-77FA-42EE-BD67-9543543B7B22}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{566FB910-D15F-419D-A407-C15FBE42C5B0}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\bashar.aljariri\Desktop\ETL Projects\error.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SALE_ID"
+              DTS:DTSID="{A3C45927-90AA-4586-B550-1DBAD2C3721A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CUSTOMER_ID"
+              DTS:DTSID="{0C8609FC-DA06-4234-A9C0-11AC40E9C074}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRODUCT_NAME"
+              DTS:DTSID="{4350D6AB-A991-4128-BE93-F7A9642A5478}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SALE_DATE"
+              DTS:DTSID="{CE958B1C-6F6B-4DAE-801B-08B30F1CB97F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AMOUNT"
+              DTS:DTSID="{5A98A7F1-2B9F-4C7B-861A-5760175F970D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{0BD3C968-9108-4D95-AFAE-4B843541FB72}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{FDC1650A-8B50-4A2A-B959-AC9FCDDBCBE2}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[openbi2.BASHAR]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{24BE1D7C-1977-4C06-8856-D609BB3D2469}"
+      DTS:ObjectName="openbi2.BASHAR">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=openbi2;User ID=BASHAR;Provider=OraOLEDB.Oracle.1;Persist Security Info=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAQL8W2fXbpkW3CMHdg0lJtQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABAzULQG/uNv/iFm6xbiDtxAAAAAASAAACgAAAAEAAAAGLGrMBqvxjN4BcZoL4HzusQAAAAjzTKYnnZT1Zg+GdM1eODXBQAAABedkyhzudUgNzxzFw4CGHy9cwGfw</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clean Sales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{751CC8A4-15FD-4E81-917B-4B7CBC726277}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clean Sales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Clean Sales\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input].Columns[AMOUNT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AMOUNT"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[AMOUNT]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input].Columns[SALE_DATE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SALE_DATE"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_DATE]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input].Columns[PRODUCT_NAME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PRODUCT_NAME"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[PRODUCT_NAME]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AMOUNT]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AMOUNT]"
+                      name="Copy of AMOUNT"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[AMOUNT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of SALE_DATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of SALE_DATE]"
+                      name="Copy of SALE_DATE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_DATE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PRODUCT_NAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PRODUCT_NAME]"
+                      name="Copy of PRODUCT_NAME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[PRODUCT_NAME]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Sales\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Clean Sales\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Clean Sales\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[table_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="9"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[table_name]"
+                      name="table_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"stg_sales"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"stg_sales"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_descreption]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="18"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_descreption]"
+                      name="error_descreption"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"non-numeric values"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"non-numeric values"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_date]"
+                      name="error_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Clean Sales\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Sales\ETL Error Table"
+              componentClassID="Microsoft.SSISODBCDst"
+              contactInfo="ODBC Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="ODBC Destination"
+              name="ETL Error Table"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName">"BASHAR"."ETL_ERRORS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows fetched per batch."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of rows inserted under the same transaction."
+                  expressionType="Notify"
+                  name="TransactionSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds to wait for an SQL statement to execute before returning to the application."
+                  expressionType="Notify"
+                  name="StatementTimeout">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The method used for inserting data. Possible values are 'Batch' or 'Row by row'."
+                  expressionType="Notify"
+                  name="InsertMethod">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The ODBC C data type for binding numeric data."
+                  expressionType="Notify"
+                  name="BindNumericAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines how the component would bind columns of (multi)-byte string types (i.e., SQL_CHAR, SQL_VARCHAR, SQL_LONGVARCHAR). The options are: Unicode (SQL_C_WCHAR) and ANSI (SQL_C_CHAR)."
+                  expressionType="Notify"
+                  name="BindCharColumnsAs">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Sales\ETL Error Table.Connections[ODBCConnection]"
+                  connectionManagerID="{C7115DAE-477F-44B2-8851-37EE0B40292E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ods32.BASHAR]"
+                  description="The ODBC runtime connection used to access the database."
+                  name="ODBCConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ODBC Destination Input"
+                  truncationRowDisposition="FailComponent">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].Columns[table_name]"
+                      cachedDataType="wstr"
+                      cachedLength="9"
+                      cachedName="table_name"
+                      externalMetadataColumnId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[TABLE_NAME]"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[table_name]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].Columns[error_descreption]"
+                      cachedDataType="wstr"
+                      cachedLength="18"
+                      cachedName="error_descreption"
+                      externalMetadataColumnId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DESCRIPTION]"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_descreption]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].Columns[error_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="error_date"
+                      externalMetadataColumnId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DATE]"
+                      lineageId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output].Columns[error_date]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].Columns[SALE_ID]"
+                      cachedDataType="r8"
+                      cachedName="SALE_ID"
+                      externalMetadataColumnId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[SALE_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_ID]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].Columns[CUSTOMER_ID]"
+                      cachedDataType="r8"
+                      cachedName="CUSTOMER_ID"
+                      externalMetadataColumnId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[TABLE_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TABLE_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DESCRIPTION]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="ERROR_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DATE]"
+                      dataType="dbTimeStamp"
+                      name="ERROR_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      dataType="r8"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input].ExternalColumns[SALE_ID]"
+                      dataType="r8"
+                      name="SALE_ID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Sales\ETL Error Table.Outputs[ODBC Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ODBC Destination Error Output"
+                  synchronousInputId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\ETL Error Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Sales\ETL Error Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\ETL Error Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Sales\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"BASHAR"."SALES"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Sales\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[openbi2.BASHAR]"
+                  connectionManagerRefId="Package.ConnectionManagers[openbi2.BASHAR]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SALE_ID]"
+                      cachedDataType="r8"
+                      cachedName="SALE_ID"
+                      externalMetadataColumnId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SALE_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_ID]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CUSTOMER_ID]"
+                      cachedDataType="r8"
+                      cachedName="CUSTOMER_ID"
+                      externalMetadataColumnId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of AMOUNT]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of AMOUNT"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AMOUNT]"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AMOUNT]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of SALE_DATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copy of SALE_DATE"
+                      externalMetadataColumnId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SALE_DATE]"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of SALE_DATE]" />
+                    <inputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of PRODUCT_NAME]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of PRODUCT_NAME"
+                      externalMetadataColumnId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCT_NAME]"
+                      lineageId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PRODUCT_NAME]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SALE_ID]"
+                      dataType="wstr"
+                      length="38"
+                      name="SALE_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      dataType="wstr"
+                      length="38"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCT_NAME]"
+                      dataType="wstr"
+                      length="100"
+                      name="PRODUCT_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AMOUNT]"
+                      dataType="wstr"
+                      length="38"
+                      name="AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SALE_DATE]"
+                      dataType="dbTimeStamp"
+                      name="SALE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ROWID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ROWID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Sales\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Sales\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Sales\Stg Sales Table"
+              componentClassID="Microsoft.SSISODBCSrc"
+              contactInfo="ODBC Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="ODBC Source"
+              name="Stg Sales Table"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT * FROM STG_SALES</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows fetched per batch."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines how the component exposes CHAR columns. If False, CHAR columns are exposed as (multi-)byte strings (DT_STR), if True, CHAR columns are exposed as wide strings (DT_WSTR)"
+                  expressionType="Notify"
+                  name="ExposeCharColumnsAsUnicode">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds to wait for an SQL statement to execute before returning to the application."
+                  expressionType="Notify"
+                  name="StatementTimeout">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The method used for fetching data."
+                  expressionType="Notify"
+                  name="FetchMethod">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="The ODBC C data type for binding numeric data."
+                  expressionType="Notify"
+                  name="BindNumericAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines how the component would bind columns of (multi)-byte string types (i.e., SQL_CHAR, SQL_VARCHAR, SQL_LONGVARCHAR). The options are: Unicode (SQL_C_WCHAR) and ANSI (SQL_C_CHAR)."
+                  expressionType="Notify"
+                  name="BindCharColumnsAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The mode used to access the database."
+                  expressionType="Notify"
+                  name="AccessMode"
+                  typeConverter="AccessMode">1</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Sales\Stg Sales Table.Connections[ODBCConnection]"
+                  connectionManagerID="{C7115DAE-477F-44B2-8851-37EE0B40292E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ods32.BASHAR]"
+                  description="The ODBC runtime connection used to access the database."
+                  name="ODBCConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output]"
+                  errorRowDisposition="FailComponent"
+                  name="ODBC Source Output"
+                  truncationRowDisposition="FailComponent">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_ID]"
+                      name="SALE_ID" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]"
+                      name="CUSTOMER_ID" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[PRODUCT_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[PRODUCT_NAME]"
+                      length="100"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[PRODUCT_NAME]"
+                      name="PRODUCT_NAME" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[AMOUNT]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[AMOUNT]"
+                      length="50"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[AMOUNT]"
+                      name="AMOUNT" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_DATE]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_DATE]"
+                      length="50"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[SALE_DATE]"
+                      name="SALE_DATE" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_ID]"
+                      dataType="r8"
+                      name="SALE_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      dataType="r8"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[PRODUCT_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PRODUCT_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[AMOUNT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_DATE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SALE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output]"
+                  isErrorOut="true"
+                  name="ODBC Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[SALE_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[SALE_ID]"
+                      name="SALE_ID" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_ID]"
+                      name="CUSTOMER_ID" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[PRODUCT_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[PRODUCT_NAME]"
+                      length="100"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[PRODUCT_NAME]"
+                      name="PRODUCT_NAME" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[AMOUNT]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[AMOUNT]"
+                      length="50"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[AMOUNT]"
+                      name="AMOUNT" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[SALE_DATE]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[SALE_DATE]"
+                      length="50"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[SALE_DATE]"
+                      name="SALE_DATE" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Clean Sales.Paths[Data Conversion Error Output]"
+              endId="Package\Clean Sales\Derived Column.Inputs[Derived Column Input]"
+              name="Data Conversion Error Output"
+              startId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Error Output]" />
+            <path
+              refId="Package\Clean Sales.Paths[Data Conversion Output]"
+              endId="Package\Clean Sales\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Clean Sales\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Clean Sales.Paths[Derived Column Output]"
+              endId="Package\Clean Sales\ETL Error Table.Inputs[ODBC Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Clean Sales\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Clean Sales.Paths[ODBC Source Output]"
+              endId="Package\Clean Sales\Data Conversion.Inputs[Data Conversion Input]"
+              name="ODBC Source Output"
+              startId="Package\Clean Sales\Stg Sales Table.Outputs[ODBC Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="137.333333333334,42.6666666666667"
+          Id="Package\Clean Sales"
+          TopLeft="239.999996423721,149.157897544369" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Clean Sales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Clean Sales\Stg Sales Table"
+          TopLeft="163.749997559935,67.0526328410469" />
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\Clean Sales\Data Conversion"
+          TopLeft="161.249997597188,153.263160779536" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Clean Sales\Derived Column"
+          TopLeft="377.499994374813,150.842107349485" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\Clean Sales\ETL Error Table"
+          TopLeft="378.749994356186,236.315793131196" />
+        <EdgeLayout
+          Id="Package\Clean Sales.Paths[Derived Column Output]"
+          TopLeft="456.1249943655,192.842107349485">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.473685781711"
+              Start="0,0"
+              End="0,35.973685781711">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.973685781711" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Clean Sales.Paths[Data Conversion Error Output]"
+          TopLeft="319.916664263855,173.219300731177">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="57.5833301109585,0"
+              Start="0,0"
+              End="50.0833301109585,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="50.0833301109585,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-41.0447216632707,5,132.1727734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Clean Sales.Paths[ODBC Source Output]"
+          TopLeft="240.833330911895,109.719299507714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.5438612718224"
+              Start="0,0"
+              End="0,36.0438612718224">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.0438612718224" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,10.0219306359112,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Clean Sales\OLE DB Destination"
+          TopLeft="148.124997792765,252.473688962717" />
+        <EdgeLayout
+          Id="Package\Clean Sales.Paths[Data Conversion Output]"
+          TopLeft="238.02083102831,195.929827446203">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.5438615165145"
+              Start="0,0"
+              End="0,49.0438615165145">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.0438615165145" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,16.5219307582573,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="x"
+          ParentId="Package\Clean Sales"
+          FontInfo="{assembly:Null}"
+          Size="34.6666666666667,60"
+          Id="3cd9ddf5-fe9e-4a01-9dc3-cb49f12b6b33"
+          TopLeft="258.124996153638,153.263160779536" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Sales\Stg Sales Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Sales\ETL Error Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Sales\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

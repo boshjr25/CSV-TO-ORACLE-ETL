@@ -1,0 +1,963 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/7/2026 9:15:22 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="B-ALJARIRI-PC"
+  DTS:CreatorName="PIO-TECH\bashar.aljariri"
+  DTS:DTSID="{FF341C12-7A14-4C73-9C54-18134D5AD9B9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{A14D4DA5-D42D-4AAB-9C75-F7C135050304}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{12DFFE15-5295-4397-B8F0-0005BD171392}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Table_Name">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clean Customers"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{611D2031-0CB4-4165-9ABB-CFF0F94E0A76}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clean Customers"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Clean Customers\Clean Customers Table"
+              componentClassID="Microsoft.SSISODBCDst"
+              contactInfo="ODBC Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="ODBC Destination"
+              name="Clean Customers Table"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName">"BASHAR"."CUSTOMERS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows fetched per batch."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of rows inserted under the same transaction."
+                  expressionType="Notify"
+                  name="TransactionSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds to wait for an SQL statement to execute before returning to the application."
+                  expressionType="Notify"
+                  name="StatementTimeout">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The method used for inserting data. Possible values are 'Batch' or 'Row by row'."
+                  expressionType="Notify"
+                  name="InsertMethod">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The ODBC C data type for binding numeric data."
+                  expressionType="Notify"
+                  name="BindNumericAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines how the component would bind columns of (multi)-byte string types (i.e., SQL_CHAR, SQL_VARCHAR, SQL_LONGVARCHAR). The options are: Unicode (SQL_C_WCHAR) and ANSI (SQL_C_CHAR)."
+                  expressionType="Notify"
+                  name="BindCharColumnsAs">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Customers\Clean Customers Table.Connections[ODBCConnection]"
+                  connectionManagerID="{C7115DAE-477F-44B2-8851-37EE0B40292E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ods32.BASHAR]"
+                  description="The ODBC runtime connection used to access the database."
+                  name="ODBCConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ODBC Destination Input"
+                  truncationRowDisposition="FailComponent">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].Columns[CUSTOMER_ID]"
+                      cachedDataType="r8"
+                      cachedName="CUSTOMER_ID"
+                      externalMetadataColumnId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].Columns[CUSTOMER_NAME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CUSTOMER_NAME"
+                      externalMetadataColumnId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_NAME]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_NAME]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].Columns[EMAIL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="EMAIL"
+                      externalMetadataColumnId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[EMAIL]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[EMAIL]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].Columns[CITY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CITY"
+                      externalMetadataColumnId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CITY]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CITY]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      dataType="r8"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CUSTOMER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="EMAIL" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input].ExternalColumns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CITY" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Customers\Clean Customers Table.Outputs[ODBC Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ODBC Destination Error Output"
+                  synchronousInputId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Clean Customers Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Clean Customers Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Clean Customers Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Customers\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input].Columns[CUSTOMER_NAME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CUSTOMER_NAME"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_NAME]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Customers\Conditional Split.Outputs[Valid]"
+                  description="Output 2 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valid"
+                  synchronousInputId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_NAME]}) ==  FALSE </property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(CUSTOMER_NAME) ==  FALSE </property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Clean Customers\Conditional Split.Outputs[Invalid]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Invalid"
+                  synchronousInputId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Clean Customers\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Customers\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Clean Customers\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Clean Customers\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[table_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="13"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[table_name]"
+                      name="table_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"stg_customers"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"stg_customers"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="21"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]"
+                      name="error_description"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Invalid customer data"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Invalid customer data"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_date]"
+                      name="error_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Clean Customers\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Customers\ETL Errors Table"
+              componentClassID="Microsoft.SSISODBCDst"
+              contactInfo="ODBC Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="ODBC Destination"
+              name="ETL Errors Table"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName">"BASHAR"."ETL_ERRORS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows fetched per batch."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of rows inserted under the same transaction."
+                  expressionType="Notify"
+                  name="TransactionSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds to wait for an SQL statement to execute before returning to the application."
+                  expressionType="Notify"
+                  name="StatementTimeout">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The method used for inserting data. Possible values are 'Batch' or 'Row by row'."
+                  expressionType="Notify"
+                  name="InsertMethod">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The ODBC C data type for binding numeric data."
+                  expressionType="Notify"
+                  name="BindNumericAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines how the component would bind columns of (multi)-byte string types (i.e., SQL_CHAR, SQL_VARCHAR, SQL_LONGVARCHAR). The options are: Unicode (SQL_C_WCHAR) and ANSI (SQL_C_CHAR)."
+                  expressionType="Notify"
+                  name="BindCharColumnsAs">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Customers\ETL Errors Table.Connections[ODBCConnection]"
+                  connectionManagerID="{C7115DAE-477F-44B2-8851-37EE0B40292E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ods32.BASHAR]"
+                  description="The ODBC runtime connection used to access the database."
+                  name="ODBCConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ODBC Destination Input"
+                  truncationRowDisposition="FailComponent">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].Columns[table_name]"
+                      cachedDataType="wstr"
+                      cachedLength="13"
+                      cachedName="table_name"
+                      externalMetadataColumnId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[TABLE_NAME]"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[table_name]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].Columns[error_description]"
+                      cachedDataType="wstr"
+                      cachedLength="21"
+                      cachedName="error_description"
+                      externalMetadataColumnId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DESCRIPTION]"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_description]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].Columns[error_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="error_date"
+                      externalMetadataColumnId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DATE]"
+                      lineageId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output].Columns[error_date]" />
+                    <inputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].Columns[CUSTOMER_ID]"
+                      cachedDataType="r8"
+                      cachedName="CUSTOMER_ID"
+                      externalMetadataColumnId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[TABLE_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TABLE_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DESCRIPTION]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="ERROR_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[ERROR_DATE]"
+                      dataType="dbTimeStamp"
+                      name="ERROR_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[CUSTOMER_ID]"
+                      dataType="r8"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input].ExternalColumns[SALE_ID]"
+                      dataType="r8"
+                      name="SALE_ID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Clean Customers\ETL Errors Table.Outputs[ODBC Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ODBC Destination Error Output"
+                  synchronousInputId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\ETL Errors Table.Outputs[ODBC Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Customers\ETL Errors Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\ETL Errors Table.Outputs[ODBC Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Clean Customers\Stg Customers Table"
+              componentClassID="Microsoft.SSISODBCSrc"
+              contactInfo="ODBC Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="ODBC Source"
+              name="Stg Customers Table"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName">"BASHAR"."STG_CUSTOMERS"</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT * FROM STG_CUSTOMERS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows fetched per batch."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines how the component exposes CHAR columns. If False, CHAR columns are exposed as (multi-)byte strings (DT_STR), if True, CHAR columns are exposed as wide strings (DT_WSTR)"
+                  expressionType="Notify"
+                  name="ExposeCharColumnsAsUnicode">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds to wait for an SQL statement to execute before returning to the application."
+                  expressionType="Notify"
+                  name="StatementTimeout">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The method used for fetching data."
+                  expressionType="Notify"
+                  name="FetchMethod">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="The ODBC C data type for binding numeric data."
+                  expressionType="Notify"
+                  name="BindNumericAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines how the component would bind columns of (multi)-byte string types (i.e., SQL_CHAR, SQL_VARCHAR, SQL_LONGVARCHAR). The options are: Unicode (SQL_C_WCHAR) and ANSI (SQL_C_CHAR)."
+                  expressionType="Notify"
+                  name="BindCharColumnsAs">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The mode used to access the database."
+                  expressionType="Notify"
+                  name="AccessMode"
+                  typeConverter="AccessMode">1</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Clean Customers\Stg Customers Table.Connections[ODBCConnection]"
+                  connectionManagerID="{C7115DAE-477F-44B2-8851-37EE0B40292E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ods32.BASHAR]"
+                  description="The ODBC runtime connection used to access the database."
+                  name="ODBCConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output]"
+                  errorRowDisposition="FailComponent"
+                  name="ODBC Source Output"
+                  truncationRowDisposition="FailComponent">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_ID]"
+                      name="CUSTOMER_ID" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_NAME]"
+                      length="100"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CUSTOMER_NAME]"
+                      name="CUSTOMER_NAME" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[EMAIL]"
+                      length="100"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[EMAIL]"
+                      name="EMAIL" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CITY]"
+                      length="50"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].Columns[CITY]"
+                      name="CITY" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      dataType="r8"
+                      name="CUSTOMER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CUSTOMER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="EMAIL" />
+                    <externalMetadataColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CITY" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output]"
+                  isErrorOut="true"
+                  name="ODBC Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_ID]"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_ID]"
+                      name="CUSTOMER_ID" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CUSTOMER_NAME]"
+                      length="100"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CUSTOMER_NAME]"
+                      name="CUSTOMER_NAME" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[EMAIL]"
+                      length="100"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[EMAIL]"
+                      name="EMAIL" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output].ExternalColumns[CITY]"
+                      length="50"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[CITY]"
+                      name="CITY" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Clean Customers.Paths[Derived Column Output]"
+              endId="Package\Clean Customers\ETL Errors Table.Inputs[ODBC Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Clean Customers\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Clean Customers.Paths[Invalid]"
+              endId="Package\Clean Customers\Derived Column.Inputs[Derived Column Input]"
+              name="Invalid"
+              startId="Package\Clean Customers\Conditional Split.Outputs[Invalid]" />
+            <path
+              refId="Package\Clean Customers.Paths[ODBC Source Output]"
+              endId="Package\Clean Customers\Conditional Split.Inputs[Conditional Split Input]"
+              name="ODBC Source Output"
+              startId="Package\Clean Customers\Stg Customers Table.Outputs[ODBC Source Output]" />
+            <path
+              refId="Package\Clean Customers.Paths[Valid]"
+              endId="Package\Clean Customers\Clean Customers Table.Inputs[ODBC Destination Input]"
+              name="Valid"
+              startId="Package\Clean Customers\Conditional Split.Outputs[Valid]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Clean Customers"
+          TopLeft="171.249997448176,106.052633575125" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Clean Customers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\Clean Customers\Conditional Split"
+          TopLeft="208.749996889383,113.245615928237" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Clean Customers\Stg Customers Table"
+          TopLeft="204.999996945262,18.4736845582476" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\Clean Customers\Derived Column"
+          TopLeft="413.124993843958,114.000001468156" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Clean Customers\Clean Customers Table"
+          TopLeft="195.624997084961,201.824565189807" />
+        <NodeLayout
+          Size="161.333333333334,42.6666666666667"
+          Id="Package\Clean Customers\ETL Errors Table"
+          TopLeft="411.249993871898,202.035091170754" />
+        <EdgeLayout
+          Id="Package\Clean Customers.Paths[Valid]"
+          TopLeft="289.520830320505,155.912282594904">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.9122825949034"
+              Start="0,0"
+              End="0,38.4122825949034">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.4122825949034" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-11.351171875,14.3316295787017,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Clean Customers.Paths[ODBC Source Output]"
+          TopLeft="291.208330250656,61.1403512249142">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.1052647033228"
+              Start="0,0"
+              End="0,44.6052647033228">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.6052647033228" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Clean Customers.Paths[Invalid]"
+          TopLeft="366.083330222716,134.95614203153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47.0416636212415,0"
+              Start="0,0"
+              End="39.5416636212415,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="39.5416636212415,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="4.50624196687075,5,30.5291796875,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Clean Customers.Paths[Derived Column Output]"
+          TopLeft="491.520827191261,156.666668134823">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.3684230359308"
+              Start="0,0"
+              End="0,37.8684230359308">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.8684230359308" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Customers\Stg Customers Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Customers\ETL Errors Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Clean Customers\Clean Customers Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
